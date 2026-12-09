@@ -1,0 +1,465 @@
+{
+  "name": "Boolean Loom",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "__init__",
+      "paths": [
+        "booleanloom/__init__.py"
+      ],
+      "responsibility": "导出公式编译、逻辑运算及精确推断入口。"
+    },
+    {
+      "id": "__main__",
+      "paths": [
+        "booleanloom/__main__.py"
+      ],
+      "responsibility": "从命令行运行精确推断和约束示例。"
+    },
+    {
+      "id": "abstraction",
+      "paths": [
+        "booleanloom/abstraction.py"
+      ],
+      "responsibility": "消去指定变量并保留所有可延伸的外部赋值。"
+    },
+    {
+      "id": "apply",
+      "paths": [
+        "booleanloom/apply.py"
+      ],
+      "responsibility": "用缓存化有序 Apply 构造可共享的二元组合。"
+    },
+    {
+      "id": "assignment",
+      "paths": [
+        "booleanloom/assignment.py"
+      ],
+      "responsibility": "将完整赋值校验并按变量顺序绑定。"
+    },
+    {
+      "id": "budget",
+      "paths": [
+        "booleanloom/budget.py"
+      ],
+      "responsibility": "约束单个决策管理器的非终端节点上限。"
+    },
+    {
+      "id": "clause",
+      "paths": [
+        "booleanloom/clause.py"
+      ],
+      "responsibility": "由规范文字序构造一条析取子句。"
+    },
+    {
+      "id": "cofactor",
+      "paths": [
+        "booleanloom/cofactor.py"
+      ],
+      "responsibility": "在当前变量处分解一个根的两个余因子。"
+    },
+    {
+      "id": "compiler",
+      "paths": [
+        "booleanloom/compiler.py"
+      ],
+      "responsibility": "从输入 CNF 构造不可变的规范决策根。"
+    },
+    {
+      "id": "count",
+      "paths": [
+        "booleanloom/count.py"
+      ],
+      "responsibility": "计数完整域上的满足赋值并处理跳过的变量。"
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "booleanloom/demo.py"
+      ],
+      "responsibility": "提供可手算的约束、假设和等价性示例。"
+    },
+    {
+      "id": "distance",
+      "paths": [
+        "booleanloom/distance.py"
+      ],
+      "responsibility": "计算两个约束判定不一致的先验质量。"
+    },
+    {
+      "id": "enumerate_small",
+      "paths": [
+        "booleanloom/enumerate_small.py"
+      ],
+      "responsibility": "为小公式提供有界真值表参照。"
+    },
+    {
+      "id": "equivalence",
+      "paths": [
+        "booleanloom/equivalence.py"
+      ],
+      "responsibility": "比较两个决策根并从对称差集输出反例。"
+    },
+    {
+      "id": "evaluate",
+      "paths": [
+        "booleanloom/evaluate.py"
+      ],
+      "responsibility": "求某份完整赋值在决策根上的布尔结果。"
+    },
+    {
+      "id": "evidence",
+      "paths": [
+        "booleanloom/evidence.py"
+      ],
+      "responsibility": "将局部证据编码成事件或代入函数。"
+    },
+    {
+      "id": "literal",
+      "paths": [
+        "booleanloom/literal.py"
+      ],
+      "responsibility": "验证并绑定具有正负方向的具名文字。"
+    },
+    {
+      "id": "manager",
+      "paths": [
+        "booleanloom/manager.py"
+      ],
+      "responsibility": "持有一个变量序对应的节点空间和构建事务。"
+    },
+    {
+      "id": "marginals",
+      "paths": [
+        "booleanloom/marginals.py"
+      ],
+      "responsibility": "计算约束和证据成立时每个变量为真的概率。"
+    },
+    {
+      "id": "negate",
+      "paths": [
+        "booleanloom/negate.py"
+      ],
+      "responsibility": "沿原有变量顺序翻转终端结果。"
+    },
+    {
+      "id": "node",
+      "paths": [
+        "booleanloom/node.py"
+      ],
+      "responsibility": "表示非终端决策节点及两条有序分支。"
+    },
+    {
+      "id": "normalize",
+      "paths": [
+        "booleanloom/normalize.py"
+      ],
+      "responsibility": "去掉重复文字、永真子句与重复子句。"
+    },
+    {
+      "id": "order",
+      "paths": [
+        "booleanloom/order.py"
+      ],
+      "responsibility": "绑定布尔变量名称与固定决策顺序。"
+    },
+    {
+      "id": "posterior",
+      "paths": [
+        "booleanloom/posterior.py"
+      ],
+      "responsibility": "在证据事件下计算条件质量并区分零分母。"
+    },
+    {
+      "id": "prior",
+      "paths": [
+        "booleanloom/prior.py"
+      ],
+      "responsibility": "精确表示每个变量的独立 Bernoulli 先验。"
+    },
+    {
+      "id": "profile",
+      "paths": [
+        "booleanloom/profile.py"
+      ],
+      "responsibility": "报告根集合各自及合并后可达决策节点数。"
+    },
+    {
+      "id": "support",
+      "paths": [
+        "booleanloom/support.py"
+      ],
+      "responsibility": "返回真正参与一个布尔函数判定的变量集。"
+    },
+    {
+      "id": "truth",
+      "paths": [
+        "booleanloom/truth.py"
+      ],
+      "responsibility": "计算二元布尔算子的终端真值。"
+    },
+    {
+      "id": "unique",
+      "paths": [
+        "booleanloom/unique.py"
+      ],
+      "responsibility": "合并相同签名并跳过两个分支相同的变量。"
+    },
+    {
+      "id": "walk",
+      "paths": [
+        "booleanloom/walk.py"
+      ],
+      "responsibility": "以子节点先行顺序枚举可达的非终端节点。"
+    },
+    {
+      "id": "weights",
+      "paths": [
+        "booleanloom/weights.py"
+      ],
+      "responsibility": "汇总一个根在独立先验下的精确质量。"
+    },
+    {
+      "id": "witness",
+      "paths": [
+        "booleanloom/witness.py"
+      ],
+      "responsibility": "按变量顺序构造确定性的最小满足赋值。"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "compile",
+      "name": "编译 CNF 并逐赋值核对",
+      "module_ids": [
+        "normalize",
+        "clause",
+        "compiler",
+        "manager"
+      ],
+      "steps": [
+        "规范子句",
+        "构图",
+        "枚举八种输入"
+      ],
+      "success": "全部结果与原始子句一致",
+      "failure": "节点不够时回滚构造",
+      "verification": "穷举及预算后再编译",
+      "entry": "python3 -B -m booleanloom compile"
+    },
+    {
+      "id": "weighted",
+      "name": "精确概率",
+      "module_ids": [
+        "prior",
+        "weights",
+        "walk",
+        "compiler"
+      ],
+      "steps": [
+        "绑定有理先验",
+        "沿子图计算权重"
+      ],
+      "success": "根质量 7/24",
+      "failure": "变量先验越界拒绝",
+      "verification": "与手算两分支对照",
+      "entry": "python3 -B -m booleanloom weighted"
+    },
+    {
+      "id": "condition",
+      "name": "硬证据下的概率",
+      "module_ids": [
+        "evidence",
+        "posterior",
+        "apply",
+        "weights"
+      ],
+      "steps": [
+        "构造证据事件",
+        "求交",
+        "除以证据概率"
+      ],
+      "success": "给定 a 取得 1/4",
+      "failure": "零质量证据返回无定义",
+      "verification": "检查联合分子、分母与零质量值",
+      "entry": "python3 -B -m booleanloom condition"
+    },
+    {
+      "id": "marginals",
+      "name": "约束内后验边际",
+      "module_ids": [
+        "marginals",
+        "evidence",
+        "apply",
+        "weights"
+      ],
+      "steps": [
+        "固定 a 为假",
+        "核算每变量为真的质量"
+      ],
+      "success": "b 必为真并保留 c 的先验",
+      "failure": "联合零质量时返回无定义",
+      "verification": "核对三项概率与空事件",
+      "entry": "python3 -B -m booleanloom marginals"
+    },
+    {
+      "id": "evidence",
+      "name": "对证据代入",
+      "module_ids": [
+        "evidence",
+        "support",
+        "count",
+        "walk"
+      ],
+      "steps": [
+        "固定 a 为假",
+        "提取剩余支持域并计数"
+      ],
+      "success": "只依赖 b，完整域计数为四",
+      "failure": "未知变量拒绝",
+      "verification": "核对支持变量与跳变量计算",
+      "entry": "python3 -B -m booleanloom evidence"
+    },
+    {
+      "id": "equivalence",
+      "name": "逻辑差集见证",
+      "module_ids": [
+        "equivalence",
+        "apply",
+        "witness",
+        "compiler"
+      ],
+      "steps": [
+        "构造对称差",
+        "抽取最小反例"
+      ],
+      "success": "可复现的三位赋值见证",
+      "failure": "等价根无反例",
+      "verification": "手算差集及变量决胜",
+      "entry": "python3 -B -m booleanloom equivalence"
+    },
+    {
+      "id": "count",
+      "name": "完整域计数",
+      "module_ids": [
+        "count",
+        "walk",
+        "manager",
+        "compiler"
+      ],
+      "steps": [
+        "用节点深度恢复跳过的位",
+        "比较常量根"
+      ],
+      "success": "谓词与真常量计数为 4 与 8",
+      "failure": "假常量返回零",
+      "verification": "枚举原公式及常量",
+      "entry": "python3 -B -m booleanloom count"
+    },
+    {
+      "id": "witness",
+      "name": "读取满足见证",
+      "module_ids": [
+        "witness",
+        "evaluate",
+        "assignment",
+        "compiler"
+      ],
+      "steps": [
+        "沿可满足的最低分支",
+        "原根重新验算"
+      ],
+      "success": "返回按序最小可满足赋值",
+      "failure": "无解返回空",
+      "verification": "逐值核对首个满足赋值",
+      "entry": "python3 -B -m booleanloom witness"
+    },
+    {
+      "id": "abstract",
+      "name": "存在量词投影",
+      "module_ids": [
+        "abstraction",
+        "apply",
+        "support",
+        "count"
+      ],
+      "steps": [
+        "消去 a",
+        "检查变量支持和计数"
+      ],
+      "success": "剩余函数 b 或 c，计数为 6",
+      "failure": "将量词当固定值会漏掉可延伸赋值",
+      "verification": "核对完整投影真值",
+      "entry": "python3 -B -m booleanloom abstract"
+    },
+    {
+      "id": "profile",
+      "name": "可达节点共享",
+      "module_ids": [
+        "profile",
+        "walk",
+        "compiler",
+        "unique"
+      ],
+      "steps": [
+        "变更输入子句顺序",
+        "比较根与节点并集"
+      ],
+      "success": "同一根共用三个节点",
+      "failure": "重复计算会虚增占用",
+      "verification": "比较两个根与并集计数",
+      "entry": "python3 -B -m booleanloom profile"
+    },
+    {
+      "id": "distance",
+      "name": "差异概率",
+      "module_ids": [
+        "distance",
+        "apply",
+        "weights",
+        "prior"
+      ],
+      "steps": [
+        "对两个函数取异或",
+        "按先验计量"
+      ],
+      "success": "分歧质量为 3/8",
+      "failure": "未知根拒绝",
+      "verification": "手算发生分歧的赋值族",
+      "entry": "python3 -B -m booleanloom distance"
+    },
+    {
+      "id": "evaluate",
+      "name": "具体赋值计算",
+      "module_ids": [
+        "evaluate",
+        "assignment",
+        "witness",
+        "manager"
+      ],
+      "steps": [
+        "提取一个见证",
+        "沿顺序验证赋值"
+      ],
+      "success": "见证获接受",
+      "failure": "缺失变量拒绝",
+      "verification": "核对可行见证和赋值合同",
+      "entry": "python3 -B -m booleanloom evaluate"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "normalize_cnf",
+      "intern",
+      "apply",
+      "compile_cnf",
+      "cardinality",
+      "prepared_mass",
+      "condition",
+      "all_marginals",
+      "exists",
+      "find",
+      "statistics"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q booleanloom",
+  "workflow_checks": [
+    {
+      "workflow_id": "compile",
+      "command": "python3 -B -m booleanloom compile"
+    },
+    {
+      "workflow_id": "weighted",
+      "command": "python3 -B -m booleanloom weighted"
+    },
+    {
+      "workflow_id": "condition",
+      "command": "python3 -B -m booleanloom condition"
+    },
+    {
+      "workflow_id": "marginals",
+      "command": "python3 -B -m booleanloom marginals"
+    },
+    {
+      "workflow_id": "evidence",
+      "command": "python3 -B -m booleanloom evidence"
+    },
+    {
+      "workflow_id": "equivalence",
+      "command": "python3 -B -m booleanloom equivalence"
+    },
+    {
+      "workflow_id": "count",
+      "command": "python3 -B -m booleanloom count"
+    },
+    {
+      "workflow_id": "witness",
+      "command": "python3 -B -m booleanloom witness"
+    },
+    {
+      "workflow_id": "abstract",
+      "command": "python3 -B -m booleanloom abstract"
+    },
+    {
+      "workflow_id": "profile",
+      "command": "python3 -B -m booleanloom profile"
+    },
+    {
+      "workflow_id": "distance",
+      "command": "python3 -B -m booleanloom distance"
+    },
+    {
+      "workflow_id": "evaluate",
+      "command": "python3 -B -m booleanloom evaluate"
+    }
+  ]
+}
