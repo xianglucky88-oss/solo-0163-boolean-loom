@@ -2,7 +2,8 @@
 
 from fractions import Fraction
 from . import (Literal as L, Manager, Order, accepts, all_marginals, cardinality, compare, compile_cnf, condition,
-               disagreement, exists, find, mass, restrict, statistics, variables)
+               disagreement, dump_package, exists, find, import_package, load_package, mass, restrict,
+               statistics, variables)
 from .budget import NodeLimit
 from .enumerate_small import outcomes
 
@@ -99,6 +100,17 @@ def evaluate_case():
     assert accepts(m,r,result)
     return {'accepted':True,'missing':reject(lambda: accepts(m,r,{'a':True}))}
 
+def package_case():
+    source, root = fixture()
+    package_bytes = dump_package(source, {'门限': root, '门限备份': root})
+    parsed = load_package(package_bytes)
+    target = Manager(source.order)
+    roots = import_package(target, package_bytes)
+    assert roots['门限'] == roots['门限备份']
+    assert all(accepts(target, roots['门限'], a) == expected
+               for a, expected in outcomes(source.order, CLAUSES))
+    return {'rules': list(roots), 'package_nodes': len(parsed.nodes), 'allocated': target.allocated}
+
 CASES = dict(compile=compile_case,weighted=weighted_case,condition=condition_case,marginals=marginals_case,
              evidence=evidence_case,equivalence=equivalence_case,count=count_case,witness=witness_case,
-             abstract=abstract_case,profile=profile_case,distance=distance_case,evaluate=evaluate_case)
+             abstract=abstract_case,profile=profile_case,distance=distance_case,evaluate=evaluate_case,package=package_case)

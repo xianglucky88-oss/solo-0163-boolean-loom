@@ -1,4 +1,4 @@
-"""导出公式编译、逻辑运算及精确推断入口。"""
+"""导出公式编译、逻辑运算、规则发布及精确推断入口。"""
 
 from .abstraction import exists
 from .apply import apply
@@ -15,6 +15,8 @@ from .negate import complement
 from .order import Order
 from .posterior import condition
 from .profile import statistics
+from .rule_import import import_package
+from .rule_package import dump_package, load_package
 from .support import variables
 from .weights import mass
 from .witness import find

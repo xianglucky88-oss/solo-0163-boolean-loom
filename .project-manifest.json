@@ -7,7 +7,7 @@
       "paths": [
         "booleanloom/__init__.py"
       ],
-      "responsibility": "导出公式编译、逻辑运算及精确推断入口。"
+      "responsibility": "导出公式编译、逻辑运算、规则发布及精确推断入口。"
     },
     {
       "id": "__main__",
@@ -225,6 +225,20 @@
         "booleanloom/witness.py"
       ],
       "responsibility": "按变量顺序构造确定性的最小满足赋值。"
+    },
+    {
+      "id": "rule_package",
+      "paths": [
+        "booleanloom/rule_package.py"
+      ],
+      "responsibility": "写出并校验完整的具名规则发布包。"
+    },
+    {
+      "id": "rule_import",
+      "paths": [
+        "booleanloom/rule_import.py"
+      ],
+      "responsibility": "将已校验的规则包接入同序管理器。"
     }
   ],
   "workflows": [
@@ -445,6 +459,26 @@
       "failure": "缺失变量拒绝",
       "verification": "核对可行见证和赋值合同",
       "entry": "python3 -B -m booleanloom evaluate"
+    },
+    {
+      "id": "package",
+      "name": "迁移完整规则包",
+      "module_ids": [
+        "rule_package",
+        "rule_import",
+        "walk",
+        "manager",
+        "evaluate"
+      ],
+      "steps": [
+        "写出具名根",
+        "读完整包",
+        "接入同序管理器"
+      ],
+      "success": "具名根在接收库中保持判定",
+      "failure": "变量顺序不一致时拒绝",
+      "verification": "核对规则判定及包、库节点数",
+      "entry": "python3 -B -m booleanloom package"
     }
   ],
   "complexity": {

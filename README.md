@@ -29,4 +29,18 @@ result = condition(manager, root, {"a": "1/2", "b": "1/3"}, {"a": False})
 print(result.joint, result.evidence, result.value)  # 1/6 1/2 1/3
 ```
 
+## 迁移已编译规则
+
+`dump_package` 将选定的具名规则写成完整的发布包，接收端用 `load_package` 读取，或用 `import_package` 将它们接入具有相同变量顺序的管理器。导入返回名称到本地根编号的映射，可用于原有求值入口。
+
+```python
+from booleanloom import Manager, dump_package, import_package
+
+package = dump_package(manager, {"门限": root})
+receiving = Manager(manager.order)
+roots = import_package(receiving, package)
+```
+
+`python3 -B -m booleanloom package` 演示整包导入，并分别报告包内记录数和接收库的节点数。
+
 [产品规格](PROJECT_SPEC.md)列出边界、模块职责和公开工作流。示例会核对可观察结果。正式测试套件留待后续工作。

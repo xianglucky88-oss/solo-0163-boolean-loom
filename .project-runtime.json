@@ -55,6 +55,10 @@
     {
       "workflow_id": "evaluate",
       "command": "python3 -B -m booleanloom evaluate"
+    },
+    {
+      "workflow_id": "package",
+      "command": "python3 -B -m booleanloom package"
     }
   ]
 }
