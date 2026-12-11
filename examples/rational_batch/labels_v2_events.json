@@ -1,0 +1,11 @@
+{
+  "shard_id": "labels-v2",
+  "label_version": "labels-v2",
+  "reports": [
+    {"observation_id": "obs-b", "operation": "correct", "label": "0", "revision": 2},
+    {"observation_id": "obs-c", "operation": "withdraw", "revision": 2},
+    {"observation_id": "obs-c", "operation": "label", "label": "0", "revision": 1},
+    {"observation_id": "obs-unlabeled-c-like", "operation": "label", "label": "0", "revision": 2},
+    {"observation_id": "obs-b", "operation": "label", "label": "1", "revision": 1}
+  ]
+}

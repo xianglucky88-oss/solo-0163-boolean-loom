@@ -1,0 +1,226 @@
+{
+  "digest": "9d2f4aa61f58ca4d92f041390073b1d6bf5b2c975d61a9290325445db384b489",
+  "published": true,
+  "result": {
+    "base_prior": {
+      "a": "1/2",
+      "b": "1/3",
+      "c": "1/4"
+    },
+    "batch_gradient": "59/84",
+    "bounds": [
+      "1/100",
+      "99/100"
+    ],
+    "counted_weights": {
+      "obs-b": "1/3",
+      "obs-c": "1/4"
+    },
+    "empty_batch_clamp_bypassed": false,
+    "empty_training_set": false,
+    "frozen_prior": {
+      "b": "1/3",
+      "c": "1/4"
+    },
+    "gradient": "59/84",
+    "gradient_by_parameter": {
+      "a": "59/84"
+    },
+    "label_version": "labels-v1",
+    "loss": "13/48",
+    "missing_label_count": 2,
+    "new_prior": {
+      "a": "361/840",
+      "b": "1/3",
+      "c": "1/4"
+    },
+    "non_positive_weight_count": 0,
+    "old_prior": {
+      "a": "1/2",
+      "b": "1/3",
+      "c": "1/4"
+    },
+    "parameter_clipped_to_bounds": false,
+    "positive_quality_count": 4,
+    "pre_clipping_gradient": "59/84",
+    "prediction_rows": [
+      {
+        "evidence_quality": "1/2",
+        "observation_id": "obs-a-positive",
+        "prediction": "1/4",
+        "registered_weight": "1/2"
+      },
+      {
+        "evidence_quality": "1/3",
+        "observation_id": "obs-b",
+        "prediction": "5/8",
+        "registered_weight": "1/3"
+      },
+      {
+        "evidence_quality": "1/4",
+        "observation_id": "obs-c",
+        "prediction": "2/3",
+        "registered_weight": "1/4"
+      },
+      {
+        "evidence_quality": "1/4",
+        "observation_id": "obs-unlabeled-c-like",
+        "prediction": "2/3",
+        "registered_weight": "1/4"
+      }
+    ],
+    "predictions": {
+      "obs-a-positive": "1/4",
+      "obs-b": "5/8",
+      "obs-c": "2/3",
+      "obs-unlabeled-c-like": "2/3"
+    },
+    "prior": {
+      "a": "361/840",
+      "b": "1/3",
+      "c": "1/4"
+    },
+    "prior_version": "old-prior-v1",
+    "result_digest": "356968b8d87c6580663db11ee3adb83bd35b8fe3bdab1469c982b22ba5e61911",
+    "rule_version": "frozen-demo-rule-v1",
+    "sample_count": 2,
+    "sample_results": [
+      {
+        "counted_weight": null,
+        "evidence_quality": "1/2",
+        "exclusion_reason": "missing_label",
+        "gradient_contribution": null,
+        "included": false,
+        "label": null,
+        "label_revision": null,
+        "label_version": "labels-v1",
+        "observation_id": "obs-a-positive",
+        "prediction": "1/4",
+        "prediction_derivative": "0",
+        "quality": "1/2",
+        "registered_weight": "1/2",
+        "residual": null,
+        "weight": "1/2",
+        "weighted_squared_error": null
+      },
+      {
+        "counted_weight": "1/3",
+        "evidence_quality": "1/3",
+        "exclusion_reason": null,
+        "gradient_contribution": "3/16",
+        "included": true,
+        "label": "1",
+        "label_revision": null,
+        "label_version": "labels-v1",
+        "observation_id": "obs-b",
+        "prediction": "5/8",
+        "prediction_derivative": "-3/4",
+        "quality": "1/3",
+        "registered_weight": "1/3",
+        "residual": "-3/8",
+        "weight": "1/3",
+        "weighted_squared_error": "3/64"
+      },
+      {
+        "counted_weight": "1/4",
+        "evidence_quality": "1/4",
+        "exclusion_reason": null,
+        "gradient_contribution": "2/9",
+        "included": true,
+        "label": "0",
+        "label_revision": null,
+        "label_version": "labels-v1",
+        "observation_id": "obs-c",
+        "prediction": "2/3",
+        "prediction_derivative": "2/3",
+        "quality": "1/4",
+        "registered_weight": "1/4",
+        "residual": "2/3",
+        "weight": "1/4",
+        "weighted_squared_error": "1/9"
+      },
+      {
+        "counted_weight": null,
+        "evidence_quality": "1/4",
+        "exclusion_reason": "missing_label",
+        "gradient_contribution": null,
+        "included": false,
+        "label": null,
+        "label_revision": null,
+        "label_version": "labels-v1",
+        "observation_id": "obs-unlabeled-c-like",
+        "prediction": "2/3",
+        "prediction_derivative": "2/3",
+        "quality": "1/4",
+        "registered_weight": "1/4",
+        "residual": null,
+        "weight": "1/4",
+        "weighted_squared_error": null
+      }
+    ],
+    "samples": [
+      {
+        "counted_weight": "1/3",
+        "evidence_quality": "1/3",
+        "exclusion_reason": null,
+        "gradient_contribution": "3/16",
+        "included": true,
+        "label": "1",
+        "label_revision": null,
+        "label_version": "labels-v1",
+        "observation_id": "obs-b",
+        "prediction": "5/8",
+        "prediction_derivative": "-3/4",
+        "quality": "1/3",
+        "registered_weight": "1/3",
+        "residual": "-3/8",
+        "weight": "1/3",
+        "weighted_squared_error": "3/64"
+      },
+      {
+        "counted_weight": "1/4",
+        "evidence_quality": "1/4",
+        "exclusion_reason": null,
+        "gradient_contribution": "2/9",
+        "included": true,
+        "label": "0",
+        "label_revision": null,
+        "label_version": "labels-v1",
+        "observation_id": "obs-c",
+        "prediction": "2/3",
+        "prediction_derivative": "2/3",
+        "quality": "1/4",
+        "registered_weight": "1/4",
+        "residual": "2/3",
+        "weight": "1/4",
+        "weighted_squared_error": "1/9"
+      }
+    ],
+    "schema": "boolean-loom-rational-batch/v1",
+    "stale_label_reports_ignored": 0,
+    "status": "completed",
+    "step_size": "1/10",
+    "total_weight": "7/12",
+    "trainable_prior": "361/840",
+    "trainable_prior_before_clamp": "361/840",
+    "trainable_variable": "a",
+    "training_version": "demo-rational-batch-label-v1",
+    "unclipped_trainable_prior": "361/840",
+    "update_delta": "-59/840",
+    "updated_prior": {
+      "a": "361/840",
+      "b": "1/3",
+      "c": "1/4"
+    },
+    "weight_total": "7/12",
+    "weighted_mean_squared_error": "13/48",
+    "weights": {
+      "obs-b": "1/3",
+      "obs-c": "1/4"
+    },
+    "withdrawn_label_count": 0,
+    "zero_quality_count": 0
+  },
+  "status": "published",
+  "training_version": "demo-rational-batch-label-v1"
+}

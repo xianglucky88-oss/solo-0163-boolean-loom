@@ -1,0 +1,17 @@
+{
+  "rule_version": "frozen-demo-rule-v1",
+  "prior_version": "old-prior-v1",
+  "trainable_variable": "a",
+  "order": ["a", "b", "c"],
+  "clauses": [
+    [["a", true], ["b", true]],
+    [["a", false], ["c", true]]
+  ],
+  "prior": {"a": "1/2", "b": "1/3", "c": "1/4"},
+  "observations": [
+    {"observation_id": "obs-b", "evidence": {"b": true}},
+    {"observation_id": "obs-c", "evidence": {"c": true}},
+    {"observation_id": "obs-a-positive", "evidence": {"a": true}},
+    {"observation_id": "obs-unlabeled-c-like", "evidence": {"c": true}}
+  ]
+}
