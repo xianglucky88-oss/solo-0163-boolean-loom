@@ -2,7 +2,9 @@
 
 import argparse
 import json
-from .demo import CASES
+from . import alliance, demo
+
+CASES = {**demo.CASES,**alliance.CASES}
 
 def main():
     parser = argparse.ArgumentParser(description='布尔逻辑与精确概率推断示例')

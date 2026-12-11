@@ -225,6 +225,41 @@
         "booleanloom/witness.py"
       ],
       "responsibility": "按变量顺序构造确定性的最小满足赋值。"
+    },
+    {
+      "id": "release",
+      "paths": [
+        "booleanloom/release.py"
+      ],
+      "responsibility": "发布并留存不可变的规则、先验与证据版快照。"
+    },
+    {
+      "id": "shards",
+      "paths": [
+        "booleanloom/shards.py"
+      ],
+      "responsibility": "表示按工况和证据版分批补充的观测分片。"
+    },
+    {
+      "id": "query",
+      "paths": [
+        "booleanloom/query.py"
+      ],
+      "responsibility": "绑定规则版本对与先验版本，逐样本复算联合概率。"
+    },
+    {
+      "id": "alliance",
+      "paths": [
+        "booleanloom/alliance.py"
+      ],
+      "responsibility": "提供可手算的联合查询与重放示例。"
+    },
+    {
+      "id": "reference",
+      "paths": [
+        "booleanloom/reference.py"
+      ],
+      "responsibility": "用集中枚举真值表核对四项概率与证据质量。"
     }
   ],
   "workflows": [
@@ -445,6 +480,63 @@
       "failure": "缺失变量拒绝",
       "verification": "核对可行见证和赋值合同",
       "entry": "python3 -B -m booleanloom evaluate"
+    },
+    {
+      "id": "joint",
+      "name": "双规则版本联合查询",
+      "module_ids": [
+        "release",
+        "shards",
+        "query",
+        "reference",
+        "prior",
+        "weights"
+      ],
+      "steps": [
+        "绑定一对发布规则版本与先验版本",
+        "按证据版归并分片",
+        "在联合变量序上计量四项概率"
+      ],
+      "success": "四项概率 1/4、0、0、3/4，证据质量 1/6",
+      "failure": "未齐、冲突、资料不配套、零质量分别标明",
+      "verification": "与集中枚举参考逐样本一致",
+      "entry": "python3 -B -m booleanloom joint"
+    },
+    {
+      "id": "topology",
+      "name": "同通过率下的联合区分",
+      "module_ids": [
+        "release",
+        "query",
+        "reference"
+      ],
+      "steps": [
+        "两版边际通过率相同",
+        "比较联合四格"
+      ],
+      "success": "同时通过 1/2，仅新版 1/4，仅旧版 1/4",
+      "failure": "版本对被调换时联合结果改变",
+      "verification": "手算四格与真值表",
+      "entry": "python3 -B -m booleanloom topology"
+    },
+    {
+      "id": "replay",
+      "name": "分片重送与换端复算",
+      "module_ids": [
+        "release",
+        "shards",
+        "query",
+        "reference"
+      ],
+      "steps": [
+        "改变分片顺序",
+        "重送旧片",
+        "换复算端"
+      ],
+      "success": "四项概率与版本绑定不变",
+      "failure": "旧修订覆盖更高修订会改变结果",
+      "verification": "与冻结查询逐字段比较",
+      "entry": "python3 -B -m booleanloom replay"
     }
   ],
   "complexity": {
@@ -459,7 +551,13 @@
       "all_marginals",
       "exists",
       "find",
-      "statistics"
+      "statistics",
+      "publish_rule",
+      "publish_prior",
+      "publish_evidence_version",
+      "joint_query",
+      "evaluate_sample",
+      "reference_sample"
     ]
   }
 }

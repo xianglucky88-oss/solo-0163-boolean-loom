@@ -18,3 +18,8 @@ from .profile import statistics
 from .support import variables
 from .weights import mass
 from .witness import find
+
+from .query import Failure, JointQuery, SampleResult, evaluate_sample, joint_query, version_rates
+from .reference import reference_sample
+from .release import EvidenceVersion, PriorVersion, RuleArchive, RuleVersion
+from .shards import Shard

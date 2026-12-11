@@ -55,6 +55,18 @@
     {
       "workflow_id": "evaluate",
       "command": "python3 -B -m booleanloom evaluate"
+    },
+    {
+      "workflow_id": "joint",
+      "command": "python3 -B -m booleanloom joint"
+    },
+    {
+      "workflow_id": "topology",
+      "command": "python3 -B -m booleanloom topology"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "python3 -B -m booleanloom replay"
     }
   ]
 }
