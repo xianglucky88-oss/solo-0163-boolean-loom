@@ -2,7 +2,8 @@
 
 from fractions import Fraction
 from . import (Literal as L, Manager, Order, accepts, all_marginals, cardinality, compare, compile_cnf, condition,
-               disagreement, exists, find, mass, restrict, statistics, variables)
+               disagreement, dump_package, exists, find, import_package, import_stream, load_package, mass,
+               restrict, statistics, variables)
 from .budget import NodeLimit
 from .enumerate_small import outcomes
 
@@ -99,6 +100,22 @@ def evaluate_case():
     assert accepts(m,r,result)
     return {'accepted':True,'missing':reject(lambda: accepts(m,r,{'a':True}))}
 
+def package_case():
+    m,r = fixture()
+    package = dump_package(m,{'门限':r,'门限备份':r})
+    parsed = load_package(package)
+    target = Manager(Order(('c','a','b')))
+    roots = import_package(target,package)
+    assert roots['门限']==roots['门限备份']
+    assert all(accepts(target,roots['门限'],a)==expected for a,expected in outcomes(m.order,CLAUSES))
+    # 同一个包逐字节交付，交付前新规则不可见。
+    streamed = Manager(Order(('b','c','a')))
+    stream_roots = import_stream(streamed, (package[i:i+1] for i in range(len(package))))
+    assert all(accepts(streamed,stream_roots['门限'],a)==expected for a,expected in outcomes(m.order,CLAUSES))
+    return {'rules':sorted(roots),'package_records':package.count(b'\n'),
+            'source_nodes':m.allocated,'received_nodes':target.allocated}
+
 CASES = dict(compile=compile_case,weighted=weighted_case,condition=condition_case,marginals=marginals_case,
              evidence=evidence_case,equivalence=equivalence_case,count=count_case,witness=witness_case,
-             abstract=abstract_case,profile=profile_case,distance=distance_case,evaluate=evaluate_case)
+             abstract=abstract_case,profile=profile_case,distance=distance_case,evaluate=evaluate_case,
+             package=package_case)

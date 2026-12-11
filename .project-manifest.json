@@ -185,6 +185,20 @@
       "responsibility": "报告根集合各自及合并后可达决策节点数。"
     },
     {
+      "id": "rule_package",
+      "paths": [
+        "booleanloom/rule_package.py"
+      ],
+      "responsibility": "写出并流式校验完整的具名规则发布包。"
+    },
+    {
+      "id": "rule_import",
+      "paths": [
+        "booleanloom/rule_import.py"
+      ],
+      "responsibility": "把已校验的规则包按接收端变量顺序原子重建。"
+    },
+    {
       "id": "support",
       "paths": [
         "booleanloom/support.py"
@@ -445,6 +459,26 @@
       "failure": "缺失变量拒绝",
       "verification": "核对可行见证和赋值合同",
       "entry": "python3 -B -m booleanloom evaluate"
+    },
+    {
+      "id": "package",
+      "name": "异序规则包交接",
+      "module_ids": [
+        "rule_package",
+        "rule_import",
+        "walk",
+        "manager",
+        "evaluate"
+      ],
+      "steps": [
+        "导出具名根",
+        "逐块交付并校验",
+        "按接收顺序重建"
+      ],
+      "success": "具名根在接收顺序上判定与源库一致",
+      "failure": "变量集合不同、格式错误或重建超额时拒绝并回滚",
+      "verification": "核对判定、失败类别与额度边界",
+      "entry": "python3 -B -m booleanloom package"
     }
   ],
   "complexity": {
